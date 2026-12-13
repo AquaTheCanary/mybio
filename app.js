@@ -2,8 +2,9 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,GithubAuthProvider,OAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile,setPersistence,browserLocalPersistence} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {getFirestore,doc,getDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+import {getAnalytics,isSupported} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
 const cfg={apiKey:"AIzaSyCAGnPF3FzLHnCNcgJNACY6ktNvllUYY-s",authDomain:"convexllc-mybio.firebaseapp.com",projectId:"convexllc-mybio",storageBucket:"convexllc-mybio.firebasestorage.app",messagingSenderId:"360871500588",appId:"1:360871500588:web:9bfa4df981d3ef1159ea89",measurementId:"G-HEGJF3VQFE"};
-const app=initializeApp(cfg,"mybio-app"),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);await setPersistence(auth,browserLocalPersistence).catch(()=>{});
+const app=initializeApp(cfg,"mybio-app"),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);if(await isSupported().catch(()=>false))getAnalytics(app);await setPersistence(auth,browserLocalPersistence).catch(()=>{});
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=s=>String(s||"").toLowerCase().trim().replace(/^@/,"").replace(/[^a-z0-9._-]/g,"").replace(/^[._-]+|[._-]+$/g,"").slice(0,24);
 const url=s=>{try{const u=new URL(/^https?:\/\//i.test(s)?s:"https://"+s);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}};
