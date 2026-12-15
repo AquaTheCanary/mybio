@@ -1,0 +1,15 @@
+{
+  "name": "MyBio",
+  "short_name": "MyBio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#f6f7fb",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
