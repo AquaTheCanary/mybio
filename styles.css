@@ -111,3 +111,18 @@ input,textarea{border:1px solid #dce1f2!important;border-radius:11px!important;b
 .legal-content h2{color:#302e57!important}
 @media(max-width:760px){.hero{gap:28px!important;padding-top:46px!important}.preview-wrap{min-height:320px!important}.features{padding-bottom:65px!important}.feature-grid{grid-template-columns:1fr!important}.editor-grid{grid-template-columns:1fr!important}.shell{padding-inline:16px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* MyBio — align with the Convex product family */
+:root{--bio-ink:#20284a;--bio-muted:#687493;--bio-line:#dce4f5;--bio-blue:#536cf0;--bio-violet:#8264f6;--bio-aqua:#42bfae}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif!important}
+body{background:radial-gradient(ellipse at 7% 0%,#e2e9ff 0,transparent 35%),radial-gradient(ellipse at 93% 5%,#dff8f4 0,transparent 30%),#f4f6ff!important;color:var(--bio-ink)!important}
+nav,.site-nav,.navbar{background:rgba(255,255,255,.88)!important;border-color:var(--bio-line)!important;backdrop-filter:blur(22px)!important}
+.hero{min-height:610px!important;padding:clamp(58px,7vw,92px) clamp(24px,7vw,100px)!important;gap:clamp(32px,6vw,84px)!important}
+.hero h1{font-size:clamp(56px,7.8vw,100px)!important;line-height:.98!important;letter-spacing:-.075em!important}
+.hero h1 span,.hero h1 em{background:linear-gradient(100deg,var(--bio-blue),var(--bio-violet) 58%,var(--bio-aqua))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero p{max-width:540px!important;line-height:1.85!important}
+.mock-card,.profile-preview,.public-card{border:1px solid var(--bio-line)!important;box-shadow:0 24px 70px #354b991a!important;border-radius:24px!important}
+.feature-grid{gap:18px!important}.feature{padding:26px!important;min-height:210px!important;border-radius:19px!important}
+.btn-primary,.button-primary,.btn{border-radius:12px!important;min-height:46px!important}
+@media(max-width:760px){.hero{min-height:0!important;padding:48px 20px 60px!important}.hero h1{font-size:clamp(50px,13vw,72px)!important}.mock-card{max-width:100%!important}}
