@@ -1,26 +1,29 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function owns(uid) { return signedIn() && request.auth.uid == uid; }
-
-    match /users/{uid} {
-      allow read, write: if owns(uid);
-      match /sites/{siteId} {
-        allow read, create, update, delete: if owns(uid);
-      }
+    function signedIn() {
+      return request.auth != null;
     }
 
-    match /publicSites/{slug} {
-      allow read: if resource.data.published == true;
-      allow create, update: if signedIn()
+    function owns(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validProfile(username) {
+      return request.resource.data.username == username
         && request.resource.data.ownerId == request.auth.uid
-        && request.resource.data.published == true;
-      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() > 0
+        && request.resource.data.displayName.size() <= 50
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 240
+        && request.resource.data.photoURL is string
+        && request.resource.data.links is list
+        && request.resource.data.links.size() <= 12;
     }
-        // MyBio public profile platform
+
     match /mybioAccounts/{uid} {
-      allow read, create, update, delete: if signedIn() && request.auth.uid == uid;
+      allow read, create, update, delete: if owns(uid);
     }
 
     match /mybioUsernames/{username} {
@@ -38,20 +41,10 @@ service cloud.firestore {
       allow read: if true;
       allow create: if signedIn()
         && !exists(/databases/$(database)/documents/mybioProfiles/$(username))
-        && request.resource.data.ownerId == request.auth.uid
-        && request.resource.data.username == username
-        && request.resource.data.displayName is string
-        && request.resource.data.bio is string
-        && request.resource.data.links is list
-        && request.resource.data.links.size() <= 30;
+        && validProfile(username);
       allow update: if signedIn()
         && resource.data.ownerId == request.auth.uid
-        && request.resource.data.ownerId == request.auth.uid
-        && request.resource.data.username == username
-        && request.resource.data.displayName is string
-        && request.resource.data.bio is string
-        && request.resource.data.links is list
-        && request.resource.data.links.size() <= 30;
+        && validProfile(username);
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
     }
   }
