@@ -141,3 +141,16 @@ nav,.site-nav,.navbar{background:rgba(255,255,255,.88)!important;border-color:va
 .feature{background:linear-gradient(145deg,#fff,#f7f9ff)!important;border-color:#dce4f5!important}
 .feature h3{color:#20284a!important}.feature p{color:#687493!important}
 @media(max-width:760px){.hero{margin:0 10px!important;border-radius:22px!important}.hero h1{font-size:clamp(48px,12vw,68px)!important}.mock-card{transform:none!important}}
+
+
+/* MyBio auth and public-profile surfaces use the same blue / violet / aqua system */
+:root{--pink:#42bfae!important;--purple:#536cf0!important;--muted:#687493!important;--line:#dce4f5!important}
+.auth-wrap{background:radial-gradient(ellipse at 8% 0%,#e2e9ff 0,transparent 38%),radial-gradient(ellipse at 92% 8%,#dff8f4 0,transparent 32%),#f4f6ff!important}
+.auth-card{background:radial-gradient(ellipse at 100% 0%,#e4eaff 0,transparent 48%),linear-gradient(145deg,#fff,#f8faff)!important;border-color:#dce4f5!important}
+.auth-card h1{font-family:Inter,ui-sans-serif,sans-serif!important;color:#20284a!important}
+.auth-card>p{color:#687493!important}
+.auth-actions .btn{border-radius:12px!important;min-height:48px!important}
+.profile-page{background:radial-gradient(ellipse at 10% 5%,#e2e9ff 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#dff8f4 0,transparent 38%),#f4f6ff!important}
+.public-card{background:linear-gradient(150deg,#fff,#f8faff)!important;border-color:#dce4f5!important}
+.public-card .avatar,.avatar{background:linear-gradient(135deg,#536cf0,#8264f6 62%,#42bfae)!important}
+.profile-preview{background:linear-gradient(160deg,#edf1ff,#f2fbf8)!important}
