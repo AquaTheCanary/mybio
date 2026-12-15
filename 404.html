@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Loading MyBio…</title>
+  <script>
+    (() => {
+      const destination = location.pathname + location.search + location.hash;
+      location.replace("/?redirect=" + encodeURIComponent(destination));
+    })();
+  </script>
+</head>
+<body>
+  <p>Taking you to MyBio…</p>
+  <noscript><a href="/">Return to MyBio</a></noscript>
+</body>
+</html>
