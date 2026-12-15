@@ -29,7 +29,7 @@ Enable Email/Password, Google, GitHub and Microsoft providers in Firebase Authen
 
 ## Hosting
 
-Deploy this repository's root directory to Vercel and connect `mybio.cc.cd`. The site is a static HTML/CSS/JavaScript application and does not require a paid build service.
+The custom domain currently serves from GitHub Pages (the live response is served by GitHub Pages, not Vercel). Publish the `main` branch from the repository root in Settings → Pages. The `CNAME` file points to `mybio.cc.cd`, `.nojekyll` keeps static assets available, and `404.html` restores client-side routes such as `/login`, `/dashboard` and `/@username`. The repository also includes `vercel.json` if the project is intentionally moved to Vercel later.
 
 ## Routes
 
